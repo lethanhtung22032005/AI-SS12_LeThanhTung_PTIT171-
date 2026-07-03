@@ -1,0 +1,136 @@
+Bạn là Senior QA Engineer và Java Spring Boot Tester.
+
+Tôi sẽ cung cấp toàn bộ mã nguồn của Bài tập 03 (API đăng ký mở tài khoản cơ bản).
+
+Nhiệm vụ của bạn là phân tích toàn bộ mã nguồn và sinh tài liệu kiểm thử cũng như Unit Test.
+
+=========================
+YÊU CẦU 1: PHÂN TÍCH MÃ NGUỒN
+=========================
+
+Đọc toàn bộ mã nguồn để xác định:
+
+- Luồng xử lý đăng ký tài khoản.
+- Các Validation đã áp dụng.
+- Các điều kiện kiểm tra dữ liệu.
+- Các trường hợp thành công và thất bại.
+- Nếu phát hiện lỗi thiết kế hoặc logic trong mã nguồn thì hãy liệt kê trước khi thực hiện các yêu cầu tiếp theo.
+
+=========================
+YÊU CẦU 2: SINH TEST CASE
+=========================
+
+Phân tích các trường:
+
+- fullName
+- email
+- phone
+- citizenId
+
+Sinh bảng Test Case ở định dạng Markdown.
+
+Bảng gồm các cột:
+
+- Test Case ID
+- Chức năng
+- Mục tiêu kiểm thử
+- Dữ liệu đầu vào
+- Kết quả mong đợi
+- Loại Test Case
+
+Bao gồm đầy đủ:
+
+A. Positive Test Case
+- Dữ liệu hợp lệ.
+- Đăng ký thành công.
+
+B. Negative Test Case
+- Để trống.
+- Null.
+- Chỉ chứa khoảng trắng.
+- Sai định dạng email.
+- Sai số điện thoại.
+- CCCD không đủ 12 số.
+- Email trùng.
+- Phone trùng.
+- CCCD trùng.
+- Ký tự đặc biệt.
+- SQL Injection.
+- XSS.
+
+C. Boundary Test Case
+- fullName quá ngắn.
+- fullName quá dài.
+- Email dài nhất hợp lệ.
+- Phone đủ và thiếu số.
+- CitizenId 11 số.
+- CitizenId 12 số.
+- CitizenId 13 số.
+
+=========================
+YÊU CẦU 3: SINH MOCK DATA
+=========================
+
+Sinh 50 dòng dữ liệu kiểm thử ở định dạng CSV.
+
+Tên file:
+
+mock_customers.csv
+
+Các cột:
+
+fullName,email,phone,citizenId
+
+Yêu cầu:
+
+- Tên người Việt Nam.
+- Email hợp lệ.
+- Đầu số điện thoại Việt Nam.
+- CCCD gồm đúng 12 chữ số.
+- Không trùng email.
+- Không trùng số điện thoại.
+- Không trùng CCCD.
+
+=========================
+YÊU CẦU 4: SINH UNIT TEST
+=========================
+
+Dựa trên đúng mã nguồn đã phân tích.
+
+Sinh đầy đủ mã nguồn Unit Test sử dụng:
+
+- JUnit 5
+- Mockito
+
+Viết Unit Test cho:
+
+- Service
+- Controller
+
+Bao phủ các trường hợp:
+
+- Đăng ký thành công.
+- Validation thất bại.
+- Email đã tồn tại.
+- Phone đã tồn tại.
+- CCCD đã tồn tại.
+- Exception.
+- Kiểm tra Response trả về đúng dữ liệu.
+
+Code phải có thể biên dịch nếu đặt đúng package của project.
+
+=========================
+YÊU CẦU TRẢ KẾT QUẢ
+=========================
+
+Trả lời theo đúng thứ tự:
+
+1. Nhận xét về mã nguồn và các lỗi (nếu có).
+
+2. Bảng Test Case (Markdown).
+
+3. Nội dung file mock_customers.csv.
+
+4. Mã nguồn Unit Test.
+
+5. Hướng dẫn cách chạy Unit Test trong IntelliJ IDEA hoặc Eclipse.

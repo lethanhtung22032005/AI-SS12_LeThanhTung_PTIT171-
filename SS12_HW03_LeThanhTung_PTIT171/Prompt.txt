@@ -1,0 +1,137 @@
+Bạn là một Senior Backend Developer có nhiều năm kinh nghiệm với Java Spring Boot.
+
+Nhiệm vụ của bạn là xây dựng hoàn chỉnh API cho chức năng "Đăng ký mở tài khoản cơ bản" dựa trên yêu cầu nghiệp vụ dưới đây.
+
+=========================
+MÔ TẢ CHỨC NĂNG (SRS)
+=========================
+
+Chức năng: Đăng ký mở tài khoản cơ bản.
+
+Input (Request):
+- fullName: Họ và tên khách hàng.
+- phone: Số điện thoại.
+- email: Địa chỉ email.
+- citizenId: Số CCCD.
+
+Output (Response):
+- accountId
+- accountNumber
+- status (PENDING hoặc ACTIVE)
+
+Yêu cầu nghiệp vụ:
+
+1. Tất cả các trường đều bắt buộc.
+
+2. fullName:
+- Không được để trống.
+- Tối thiểu 2 ký tự.
+- Tối đa 100 ký tự.
+
+3. phone:
+- Không được để trống.
+- Đúng định dạng số điện thoại Việt Nam.
+- Không được trùng.
+
+4. email:
+- Không được để trống.
+- Đúng định dạng email.
+- Không được trùng.
+
+5. citizenId:
+- Không được để trống.
+- Gồm đúng 12 chữ số.
+- Không được trùng.
+
+6. Khi đăng ký thành công:
+- Sinh accountId tự động.
+- Sinh accountNumber ngẫu nhiên.
+- Trạng thái mặc định là PENDING.
+
+7. Nếu dữ liệu không hợp lệ thì trả về thông báo lỗi rõ ràng.
+
+=========================
+YÊU CẦU KỸ THUẬT
+=========================
+
+Sử dụng:
+
+- Java 17
+- Spring Boot 3
+- Spring Web
+- Spring Data JPA
+- Validation
+- Lombok
+- H2 Database
+
+Thiết kế theo mô hình MVC.
+
+Sinh đầy đủ các class sau:
+
+- Entity
+- DTO Request
+- DTO Response
+- Repository
+- Service Interface
+- Service Implementation
+- Controller
+- Exception Handler (Global Exception)
+- Enum Status (PENDING, ACTIVE)
+
+=========================
+YÊU CẦU CHẤT LƯỢNG CODE
+=========================
+
+1. Mỗi class và mỗi method phải có JavaDoc.
+
+2. Các đoạn xử lý quan trọng phải có comment bằng tiếng Việt.
+
+3. Áp dụng Validation:
+
+- @NotBlank
+- @Email
+- @Size
+- @Pattern
+
+Riêng citizenId phải kiểm tra đúng 12 chữ số.
+
+4. Kiểm tra dữ liệu trùng:
+- email
+- phone
+- citizenId
+
+5. Mã nguồn phải đúng chuẩn Spring Boot, có thể chạy được.
+
+6. Viết code rõ ràng, dễ đọc, dễ bảo trì.
+
+=========================
+BONUS
+=========================
+
+Sau khi sinh mã nguồn, hãy tạo sơ đồ kiến trúc hệ thống bằng Mermaid mô tả luồng:
+
+Client
+↓
+Controller
+↓
+Service
+↓
+Repository
+↓
+Database
+
+=========================
+YÊU CẦU TRẢ KẾT QUẢ
+=========================
+
+Trả lời theo đúng thứ tự sau:
+
+1. Cấu trúc thư mục project.
+
+2. Danh sách dependency cần dùng.
+
+3. Mã nguồn từng file, ghi rõ tên file trước mỗi đoạn code.
+
+4. Global Exception Handler.
+
+5. Mermaid Architecture Diagram.

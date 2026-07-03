@@ -1,0 +1,152 @@
+Bạn là một Senior Java Architect, Senior Backend Developer và Code Reviewer có nhiều năm kinh nghiệm phát triển hệ thống Spring Boot theo chuẩn Enterprise.
+
+Tôi sẽ cung cấp toàn bộ mã nguồn của Bài tập 03.
+
+Nhiệm vụ của bạn là thực hiện Code Review, phân tích chất lượng mã nguồn và Refactor để đáp ứng các tiêu chuẩn Clean Code, SOLID và dễ bảo trì.
+
+==================================
+YÊU CẦU 1: CODE REVIEW
+==================================
+
+Phân tích toàn bộ mã nguồn và chỉ ra:
+
+1. Code Smell.
+2. Technical Debt.
+3. Những điểm chưa tuân thủ Clean Code.
+4. Những điểm vi phạm nguyên lý SOLID (nếu có).
+5. Các đoạn code có thể gây khó bảo trì hoặc mở rộng trong tương lai.
+
+Giải thích rõ nguyên nhân và đề xuất hướng cải thiện.
+
+==================================
+YÊU CẦU 2: REFACTOR
+==================================
+
+Thực hiện Refactor toàn bộ mã nguồn nhưng KHÔNG làm thay đổi chức năng của hệ thống.
+
+Bao gồm:
+
+1. Tách Validation
+
+Nếu Service đang thực hiện nhiều kiểm tra dữ liệu thì hãy tách phần Validation thành lớp riêng để Service chỉ còn xử lý nghiệp vụ.
+
+Có thể tạo:
+
+- Validator
+hoặc
+- ValidationService
+
+tùy theo thiết kế phù hợp.
+
+==================================
+2. GLOBAL EXCEPTION HANDLER
+==================================
+
+Thiết kế xử lý lỗi tập trung bằng:
+
+@RestControllerAdvice
+
+Tạo đầy đủ:
+
+- GlobalExceptionHandler
+- ErrorResponse DTO
+
+Xử lý các loại lỗi:
+
+- Validation Exception
+- Business Exception
+- IllegalArgumentException
+- RuntimeException
+- Exception
+
+Tất cả lỗi phải trả về cùng một cấu trúc JSON.
+
+Ví dụ:
+
+{
+    "timestamp": "...",
+    "status": 400,
+    "error": "Bad Request",
+    "message": "...",
+    "path": "..."
+}
+
+==================================
+3. LOGGING
+==================================
+
+Sử dụng SLF4J Logger.
+
+Bổ sung log tại các vị trí:
+
+- Bắt đầu request.
+- Nhận dữ liệu từ client.
+- Validation thất bại.
+- Đăng ký thành công.
+- Exception xảy ra.
+- Kết thúc xử lý.
+
+Log phải phù hợp với môi trường Production.
+
+==================================
+4. CLEAN CODE
+==================================
+
+Cải thiện:
+
+- Đặt tên biến.
+- Đặt tên method.
+- Đặt tên class.
+- Giảm code lặp.
+- Chia nhỏ method nếu quá dài.
+- Tăng khả năng đọc hiểu.
+
+==================================
+5. JAVADOC
+==================================
+
+Bổ sung JavaDoc cho:
+
+- Class
+- Method
+
+Các đoạn xử lý quan trọng cần có comment bằng tiếng Việt.
+
+==================================
+YÊU CẦU 3: BÁO CÁO
+==================================
+
+Lập bảng so sánh:
+
+Trước Refactor
+vs
+Sau Refactor
+
+Bao gồm:
+
+- Cấu trúc mã nguồn
+- Validation
+- Exception Handling
+- Logging
+- Khả năng mở rộng
+- Khả năng bảo trì
+- Tuân thủ SOLID
+- Clean Code
+
+==================================
+YÊU CẦU TRẢ KẾT QUẢ
+==================================
+
+Trả lời theo đúng thứ tự:
+
+1. Báo cáo Code Review.
+
+2. Danh sách Code Smell và Technical Debt.
+
+3. Danh sách các nguyên lý SOLID bị vi phạm.
+
+4. Mã nguồn sau Refactor.
+
+5. Các class mới được thêm.
+
+6. Improvement Summary (bảng so sánh trước và sau Refactor).
